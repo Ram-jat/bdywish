@@ -170,9 +170,7 @@ export default function HeroBanner1() {
         }`}
       aria-label="A special birthday wish for Nidhi"
     >
-      {/* ==================================
-          FINAL BIRTHDAY PALACE
-          ================================== */}
+
 
       <div
         className="nidhi-palace"

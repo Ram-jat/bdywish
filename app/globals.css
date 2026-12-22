@@ -5032,3 +5032,214 @@ body {
     transition: none;
   }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ==========================================
+   SECOND LOVE LETTER MOBILE FIX
+========================================== */
+
+@media (max-width: 768px) {
+
+  .nblv-track:has(.nblv-second-letter) {
+    height: auto !important;
+    min-height: 100svh !important;
+    overflow: visible !important;
+    padding: 35px 0 !important;
+  }
+
+  .nblv-second-letter {
+    position: relative !important;
+    top: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    padding: 20px 0 !important;
+  }
+
+  .nblv-second-letter .nblv-scroll {
+    position: relative !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    margin: 0 auto !important;
+    transform: none !important;
+    top: auto !important;
+    left: auto !important;
+  }
+
+  /* PAPER AUTO HEIGHT */
+
+  .nblv-second-letter .nblv-paper {
+    position: relative !important;
+    top: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    right: auto !important;
+
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+
+    margin: 0 auto !important;
+    transform: none !important;
+
+    box-sizing: border-box !important;
+  }
+
+  /* COMPLETE LETTER CONTENT */
+
+  .nblv-second-letter .nblv-paper-content {
+    position: relative !important;
+
+    inset: auto !important;
+
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+
+    justify-content: flex-start !important;
+    align-items: center !important;
+
+    padding: 38px 18px 40px !important;
+
+    gap: 0 !important;
+
+    overflow: visible !important;
+
+    transform: none !important;
+
+    box-sizing: border-box !important;
+
+    text-align: center !important;
+  }
+
+  /* TOP TEXT */
+
+  .nblv-second-letter .nblv-eyebrow {
+    font-size: 10px !important;
+    line-height: 1.5 !important;
+    letter-spacing: 1.2px !important;
+    margin: 0 0 10px !important;
+  }
+
+  /* HEADING */
+
+  .nblv-second-letter .nblv-title {
+    font-size: clamp(23px, 6vw, 30px) !important;
+    line-height: 1.2 !important;
+    margin: 0 0 8px !important;
+  }
+
+  .nblv-second-letter .nblv-title span {
+    display: block !important;
+    margin-top: 5px !important;
+  }
+
+  /* HEART DIVIDER */
+
+  .nblv-second-letter .nblv-heart-divider {
+    margin: 5px auto 14px !important;
+  }
+
+  /* PARAGRAPHS */
+
+  .nblv-second-letter .nblv-paragraph {
+    font-size: clamp(14px, 3.8vw, 16px) !important;
+    line-height: 1.55 !important;
+
+    margin: 0 auto 14px !important;
+
+    width: 100% !important;
+    max-width: 100% !important;
+
+    height: auto !important;
+
+    flex-shrink: 0 !important;
+
+    overflow: visible !important;
+
+    text-align: center !important;
+  }
+
+  /* PROMISE */
+
+  .nblv-second-letter .nblv-promise {
+    font-size: 17px !important;
+    line-height: 1.5 !important;
+
+    margin: 5px auto 12px !important;
+
+    flex-shrink: 0 !important;
+  }
+
+  /* SIGNATURE */
+
+  .nblv-second-letter .nblv-sign {
+    font-size: 15px !important;
+    line-height: 1.5 !important;
+
+    margin: 0 auto 12px !important;
+
+    flex-shrink: 0 !important;
+  }
+
+  /* LOTUS */
+
+  .nblv-second-letter .nblv-lotus {
+    width: 95px !important;
+    height: auto !important;
+
+    margin: 8px auto 0 !important;
+
+    flex-shrink: 0 !important;
+  }
+
+  /* TOP ROLLER */
+
+  .nblv-second-letter .nblv-roller--top {
+    top: 0 !important;
+    z-index: 10 !important;
+  }
+
+  /* BOTTOM ROLLER */
+
+  .nblv-second-letter .nblv-roller--bottom {
+    top: calc(100% * var(--nblv-open)) !important;
+    bottom: auto !important;
+    z-index: 10 !important;
+  }
+
+  .nblv-second-letter .nblv-hint {
+    position: relative !important;
+    margin-top: 25px !important;
+  }
+}

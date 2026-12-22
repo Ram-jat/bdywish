@@ -55,7 +55,7 @@ function LetterScroll({
   progress: number;
 }) {
   const letter = letters[index];
- const open = clamp(progress / 0.90);
+  const open = clamp(progress / 0.90);
   const fade = (from: number, to: number): RevealStyle => {
     const t = clamp((open - from) / (to - from));
     return {
@@ -65,7 +65,10 @@ function LetterScroll({
   };
 
   return (
-    <div className="nblv-sticky">
+    <div
+      className={`nblv-sticky ${index === 1 ? "nblv-second-letter" : ""
+        }`}
+    >
       <div className="nblv-star nblv-star--left" aria-hidden="true">✧</div>
       <div className="nblv-star nblv-star--right" aria-hidden="true">✧</div>
       <div className="nblv-scroll" style={{ "--nblv-open": open } as CSSProperties}>
@@ -91,7 +94,7 @@ function LetterScroll({
             </h2>
             <div className="nblv-heart-divider" style={fade(0.3, 0.45)} aria-hidden="true">✦ &nbsp; ♡ &nbsp; ✦</div>
             {letter.paragraphs.map((paragraph, i) => (
-              <p className="nblv-paragraph" key={i} style={fade(0.37 + i * 0.17, 0.56 + i * 0.17)}>
+              <p className="nblv-paragraph" key={i} style={fade(0.32 + i * 0.11, 0.46 + i * 0.11)}>
                 {paragraph}
               </p>
             ))}
@@ -109,12 +112,12 @@ function LetterScroll({
 
         <div
           className="nblv-roller nblv-roller--bottom"
-        style={{
-  top: `calc(
+          style={{
+            top: `calc(
     var(--nblv-paper-top) +
     (var(--nblv-paper-height) * ${open})
   )`,
-}}
+          }}
           aria-hidden="true"
         >
           <span className="nblv-roller-tip nblv-roller-tip--left" />
@@ -139,47 +142,65 @@ export default function BirthdayLoveLetter() {
     let raf = 0;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  const measure = () => {
-  raf = 0;
+    const measure = () => {
+      raf = 0;
 
-  if (reduced.matches) {
-    setProgresses([1, 1]);
-    return;
-  }
+      if (reduced.matches) {
+        setProgresses([1, 1]);
+        return;
+      }
 
-  const next = refs.current.map((node) => {
-    if (!node) return 0;
+      const next = refs.current.map((node) => {
+        if (!node) return 0;
 
-    const rect = node.getBoundingClientRect();
+        const rect = node.getBoundingClientRect();
+// SECOND LETTER MOBILE AUTO HEIGHT FIX
 
-    const sticky = node.querySelector<HTMLElement>(
-      ".nblv-sticky"
-    );
+if (
+  window.innerWidth <= 768 &&
+  node.querySelector(".nblv-second-letter")
+) {
+  const viewportHeight = window.innerHeight;
 
-    const stickyHeight =
-      sticky?.offsetHeight ?? window.innerHeight;
+  const start = viewportHeight * 0.95;
 
-    const travel = Math.max(
-      1,
-      rect.height - stickyHeight
-    );
-
-    const startOffset = window.innerHeight * 0.18;
-
-    return clamp(
-      (startOffset - rect.top) /
-      (travel + startOffset)
-    );
-  });
-
-  setProgresses((old) =>
-    next.some(
-      (value, i) => Math.abs(value - old[i]) > 0.001
-    )
-      ? next
-      : old
+  const end = Math.max(
+    viewportHeight * 0.05,
+    viewportHeight - rect.height
   );
-};
+
+  return clamp(
+    (start - rect.top) / Math.max(1, start - end)
+  );
+}
+        const sticky = node.querySelector<HTMLElement>(
+          ".nblv-sticky"
+        );
+
+        const stickyHeight =
+          sticky?.offsetHeight ?? window.innerHeight;
+
+        const travel = Math.max(
+          1,
+          rect.height - stickyHeight
+        );
+
+        const startOffset = window.innerHeight * 0.18;
+
+        return clamp(
+          (startOffset - rect.top) /
+          (travel + startOffset)
+        );
+      });
+
+      setProgresses((old) =>
+        next.some(
+          (value, i) => Math.abs(value - old[i]) > 0.001
+        )
+          ? next
+          : old
+      );
+    };
     const requestMeasure = () => {
       if (!raf) raf = window.requestAnimationFrame(measure);
     };

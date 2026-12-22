@@ -69,65 +69,58 @@ export default function HeroBanner1() {
   // SCROLL LOCK ONLY DURING OPENING
   // ==========================================
   // ==========================================
-  // MOBILE + DESKTOP SCROLL LOCK
+  // MOBILE + DESKTOP SCROLL FIX
   // ==========================================
 
   useEffect(() => {
-    if (canScroll) return;
-
     const html = document.documentElement;
     const body = document.body;
 
-    const previousStyles = {
-      htmlOverflow: html.style.overflow,
-      bodyOverflow: body.style.overflow,
-      position: body.style.position,
-      top: body.style.top,
-      left: body.style.left,
-      width: body.style.width,
-      height: body.style.height,
-      touchAction: body.style.touchAction,
-      overscrollBehavior: html.style.overscrollBehavior,
+    const preventScroll = (e: TouchEvent) => {
+      if (e.touches.length === 1 && e.cancelable) {
+        e.preventDefault();
+      }
     };
 
-    window.scrollTo({
-      top: 0,
-      left: 0,
-      behavior: "instant",
-    });
+    if (!canScroll) {
+      window.scrollTo(0, 0);
 
-    html.style.overflow = "hidden";
-    html.style.overscrollBehavior = "none";
+      html.style.overflowY = "hidden";
+      body.style.overflowY = "hidden";
 
-    body.style.overflow = "hidden";
-    body.style.position = "fixed";
-    body.style.top = "0";
-    body.style.left = "0";
-    body.style.width = "100%";
-    body.style.height = "100%";
-    body.style.touchAction = "pinch-zoom";
+      document.addEventListener(
+        "touchmove",
+        preventScroll,
+        { passive: false }
+      );
+    } else {
+      html.style.overflowY = "auto";
+      body.style.overflowY = "visible";
+
+      body.style.removeProperty("position");
+      body.style.removeProperty("height");
+      body.style.removeProperty("touch-action");
+
+      html.style.removeProperty("overscroll-behavior");
+    }
 
     return () => {
-      html.style.overflow = previousStyles.htmlOverflow;
-      html.style.overscrollBehavior =
-        previousStyles.overscrollBehavior;
+      document.removeEventListener(
+        "touchmove",
+        preventScroll
+      );
 
-      body.style.overflow = previousStyles.bodyOverflow;
-      body.style.position = previousStyles.position;
-      body.style.top = previousStyles.top;
-      body.style.left = previousStyles.left;
-      body.style.width = previousStyles.width;
-      body.style.height = previousStyles.height;
-      body.style.touchAction = previousStyles.touchAction;
+      html.style.removeProperty("overflow-y");
+      body.style.removeProperty("overflow-y");
     };
   }, [canScroll]);
 
   // ==========================================
-  // UNLOCK AFTER ANIMATION
+  // ANIMATION COMPLETE - ENABLE SCROLL
   // ==========================================
 
   useEffect(() => {
-    if (!opened || canScroll) return;
+    if (!opened) return;
 
     const timer = window.setTimeout(() => {
       setCanScroll(true);
@@ -136,21 +129,22 @@ export default function HeroBanner1() {
     return () => {
       window.clearTimeout(timer);
     };
-  }, [opened, canScroll]);
+  }, [opened]);
 
   // ==========================================
-  // TAP TO OPEN
+  // OPEN SURPRISE
   // ==========================================
 
   const handleOpen = () => {
     if (opened) return;
 
-    setCanScroll(false);
+    window.scrollTo(0, 0);
+
     setOpened(true);
   };
 
   // ==========================================
-  // REPLAY ANIMATION
+  // REPLAY
   // ==========================================
 
   const handleReplay = () => {
@@ -160,8 +154,8 @@ export default function HeroBanner1() {
       behavior: "instant",
     });
 
-    setCanScroll(false);
     setOpened(false);
+    setCanScroll(false);
   };
 
   return (
@@ -170,7 +164,9 @@ export default function HeroBanner1() {
         }`}
       aria-label="A special birthday wish for Nidhi"
     >
-
+      {/* ==================================
+          FINAL BIRTHDAY PALACE
+          ================================== */}
 
       <div
         className="nidhi-palace"

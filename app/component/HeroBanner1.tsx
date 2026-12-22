@@ -68,15 +68,66 @@ export default function HeroBanner1() {
   // ==========================================
   // SCROLL LOCK ONLY DURING OPENING
   // ==========================================
+  // ==========================================
+  // MOBILE + DESKTOP SCROLL LOCK
+  // ==========================================
+
+  useEffect(() => {
+    if (canScroll) return;
+
+    const html = document.documentElement;
+    const body = document.body;
+
+    const previousStyles = {
+      htmlOverflow: html.style.overflow,
+      bodyOverflow: body.style.overflow,
+      position: body.style.position,
+      top: body.style.top,
+      left: body.style.left,
+      width: body.style.width,
+      height: body.style.height,
+      touchAction: body.style.touchAction,
+      overscrollBehavior: html.style.overscrollBehavior,
+    };
+
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: "instant",
+    });
+
+    html.style.overflow = "hidden";
+    html.style.overscrollBehavior = "none";
+
+    body.style.overflow = "hidden";
+    body.style.position = "fixed";
+    body.style.top = "0";
+    body.style.left = "0";
+    body.style.width = "100%";
+    body.style.height = "100%";
+    body.style.touchAction = "pinch-zoom";
+
+    return () => {
+      html.style.overflow = previousStyles.htmlOverflow;
+      html.style.overscrollBehavior =
+        previousStyles.overscrollBehavior;
+
+      body.style.overflow = previousStyles.bodyOverflow;
+      body.style.position = previousStyles.position;
+      body.style.top = previousStyles.top;
+      body.style.left = previousStyles.left;
+      body.style.width = previousStyles.width;
+      body.style.height = previousStyles.height;
+      body.style.touchAction = previousStyles.touchAction;
+    };
+  }, [canScroll]);
+
+  // ==========================================
+  // UNLOCK AFTER ANIMATION
+  // ==========================================
 
   useEffect(() => {
     if (!opened || canScroll) return;
-
-    const html = document.documentElement;
-
-    const previousOverflow = html.style.overflowY;
-
-    html.style.overflowY = "hidden";
 
     const timer = window.setTimeout(() => {
       setCanScroll(true);
@@ -84,8 +135,6 @@ export default function HeroBanner1() {
 
     return () => {
       window.clearTimeout(timer);
-
-      html.style.overflowY = previousOverflow;
     };
   }, [opened, canScroll]);
 
@@ -96,12 +145,7 @@ export default function HeroBanner1() {
   const handleOpen = () => {
     if (opened) return;
 
-    window.scrollTo({
-      top: 0,
-      left: 0,
-      behavior: "instant",
-    });
-
+    setCanScroll(false);
     setOpened(true);
   };
 

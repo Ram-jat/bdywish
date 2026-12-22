@@ -72,46 +72,62 @@ export default function HeroBanner1() {
   // MOBILE + DESKTOP SCROLL FIX
   // ==========================================
 
+   // ==========================================
+  // MOBILE REFRESH + SCROLL LOCK FIX
+  // ==========================================
+
   useEffect(() => {
+    if (canScroll) return;
+
     const html = document.documentElement;
     const body = document.body;
 
-    const preventScroll = (e: TouchEvent) => {
-      if (e.touches.length === 1 && e.cancelable) {
-        e.preventDefault();
+    const oldMode = history.scrollRestoration;
+    const oldHtml = html.style.overflowY;
+    const oldBody = body.style.overflowY;
+
+    history.scrollRestoration = "manual";
+
+    html.style.overflowY = "hidden";
+    body.style.overflowY = "hidden";
+
+    const reset = () => {
+      if (window.scrollY || body.scrollTop) {
+        window.scrollTo({
+          top: 0,
+          left: 0,
+          behavior: "instant",
+        });
+
+        body.scrollTop = 0;
       }
     };
 
-    if (!canScroll) {
-      window.scrollTo(0, 0);
+    reset();
 
-      html.style.overflowY = "hidden";
-      body.style.overflowY = "hidden";
+    const frame = requestAnimationFrame(reset);
 
-      document.addEventListener(
-        "touchmove",
-        preventScroll,
-        { passive: false }
-      );
-    } else {
-      html.style.overflowY = "auto";
-      body.style.overflowY = "visible";
+    window.addEventListener("pageshow", reset);
 
-      body.style.removeProperty("position");
-      body.style.removeProperty("height");
-      body.style.removeProperty("touch-action");
+    window.addEventListener("scroll", reset, {
+      passive: true,
+    });
 
-      html.style.removeProperty("overscroll-behavior");
-    }
+    body.addEventListener("scroll", reset, {
+      passive: true,
+    });
 
     return () => {
-      document.removeEventListener(
-        "touchmove",
-        preventScroll
-      );
+      cancelAnimationFrame(frame);
 
-      html.style.removeProperty("overflow-y");
-      body.style.removeProperty("overflow-y");
+      window.removeEventListener("pageshow", reset);
+      window.removeEventListener("scroll", reset);
+      body.removeEventListener("scroll", reset);
+
+      html.style.overflowY = oldHtml;
+      body.style.overflowY = oldBody;
+
+      history.scrollRestoration = oldMode;
     };
   }, [canScroll]);
 
